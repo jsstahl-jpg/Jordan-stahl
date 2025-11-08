@@ -1,0 +1,707 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* --- Global Styles --- */
+body {
+  /* Gradient for visual depth: Sand to Sky */
+  background: linear-gradient(to bottom, #ffe29a 0%, #ffa751 100%);
+  /* Ensures embedded Poppins font is used for clear, accessible typography */
+  font-family: 'Poppins', sans-serif;
+  color: #2d3e50;
+  line-height: 1.8;
+  margin: 0;
+  min-height: 100vh;
+}
+
+.container, .main-content {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 2rem;
+  background: rgba(255,255,255,0.85);
+  border-radius: 16px;
+  /* Shadow for visual depth */
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+/* --- Header & Navigation --- */
+.header {
+  background: #4fc3f7;
+  color: #fff;
+  padding: 1.5rem 0;
+  text-align: center;
+  /* Shadow for visual depth */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+.navbar {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.nav-link {
+  position: relative;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.1);
+  /* Transition for hover/active states */
+  transition: all 0.2s ease-in-out;
+  display: inline-block;
+}
+
+/* Hover underline effect */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #ffffff;
+  transition: width 0.3s;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Active link style (current page) */
+.nav-link.active {
+    color: #2d3e50; /* Darker color to stand out */
+    background-color: #ffe29a; /* Sand color to pop */
+    /* Remove underline from active link */
+    content: none;
+}
+.nav-link.active::after {
+    content: none;
+}
+
+/* :active state for click feedback */
+.nav-link:active {
+    transform: scale(0.95);
+    opacity: 0.8;
+}
+
+
+/* ----------------------------------------------------
+   --- NEW STYLES: Image Slider (index.html) ---
+   ---------------------------------------------------- */
+
+.slider-container {
+    position: relative;
+    padding-bottom: 50px; /* Space for dots and controls */
+}
+
+.image-slider {
+    position: relative;
+    overflow: hidden;
+    height: 250px; /* Fixed height for consistent layout */
+    margin: 15px auto;
+    width: 250px;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.5s ease-in-out;
+}
+
+.slide.active-slide {
+    opacity: 1; /* Show active slide */
+}
+
+/* Apply existing profile picture styling to the images within the slider */
+.image-slider img {
+    /* Override margin from existing .profile-pic to align within slider */
+    margin: 0; 
+    width: 200px;
+    height: 200px;
+}
+
+/* Navigation Buttons (Arrows) */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    line-height: 1;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.slider-btn:hover {
+    background: #4fc3f7; /* Header Blue on hover */
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prev-btn { left: 5px; }
+.next-btn { right: 5px; }
+
+/* Navigation Dots */
+.slider-dots {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.dot {
+    height: 10px;
+    width: 10px;
+    background-color: rgba(45, 62, 80, 0.4); /* Dark muted color */
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    border: 1px solid transparent;
+}
+
+.dot:hover {
+    background-color: #ffa751; /* Orange/Sand color on hover */
+}
+
+.dot.active-dot {
+    background-color: #4fc3f7; /* Header Blue for active dot */
+    transform: scale(1.2);
+    border: 1px solid #2d3e50;
+}
+
+/* --- Home Page (index.html) --- */
+
+/* Two-column layout for homepage */
+.two-columns {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.two-columns section {
+  flex: 1 1 40%;
+}
+
+.profile-pic {
+  display: block;
+  /* Removed margin from original to let slider control positioning */
+  /* margin: 15px auto; */
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  /* Creative Styling with border/shadows */
+  border-radius: 800%;
+  border: 7px solid #d01414;
+  box-shadow: 0 0 20px rgba(221, 122, 15, 0.8),
+              0 0 10px rgba(0, 0, 0, 0.4);
+  /* Smooth transition for hover effects */
+  transition: all 0.3s ease-in-out;
+}
+
+/* Profile Picture Hover State - retained for general images, but less relevant for slider */
+.profile-pic:hover {
+  border-color: #f8e409;
+  box-shadow: 0 0 30px rgb(187, 65, 27),
+              0 0 15px rgba(225, 58, 58, 0.6);
+  transform: scale(1.05) rotate(2deg);
+  cursor: pointer;
+}
+
+/* Custom Lists */
+ul.seashell-emoji {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul.seashell-emoji li::before {
+  content: "🐚";
+  margin-right: 10px;
+}
+
+ol.sun-emoji {
+  list-style: none;
+  padding-left: 0;
+}
+
+ol.sun-emoji li::before {
+  content: "⛱️ ";
+  margin-right: 8px;
+}
+
+
+/* --- Buttons & Links --- */
+.button {
+  display: inline-block;
+  padding: 10px 15px;
+  background-color: #4fc3f7; /* Header Blue */
+  color: white;
+  border-radius: 50px;
+  text-decoration: none;
+  margin-top: 10px;
+  font-weight: 600;
+  /* Transition for hover/active states */
+  transition: transform 0.3s ease, background-color 0.1s;
+  border: none; /* Ensure buttons are borderless */
+}
+
+/* Button Hover State */
+.button:hover {
+  transform: scale(1.05);
+}
+
+/* Button Active State for click feedback */
+.button:active {
+    transform: scale(0.98); /* Subtle press effect */
+    background-color: #0073e6; /* Slightly darker blue when pressed */
+}
+
+a#linkedin-link {
+  display: inline-block;
+  padding: 10px 15px;
+  background-color: #0d8cd0;
+  color: white;
+  text-decoration: none;
+  border-radius: 56px;
+  margin: 25px; margin-top: 20px;
+  font-weight: 600;
+  /* Added transition for polish */
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+a#linkedin-link:hover {
+  background-color: #0b78b0;
+  transform: translateY(-2px);
+}
+
+a#linkedin-link:active {
+  transform: scale(0.98);
+}
+
+
+/* --- Projects Page (projects.html) --- */
+.project-card {
+  display: flex;
+  gap: 15px;
+  background: rgba(255,255,255,0.9);
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  /* Transition for hover effect */
+  transition: transform 0.3s cubic-bezier(.25,.8,.25,1), box-shadow 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.project-card img {
+  width: 200px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+
+/* ----------------------------------------------------
+   --- NEW STYLES: Toggle Visibility (experience.html) ---
+   ---------------------------------------------------- */
+.instruction-text {
+    text-align: center;
+    font-style: italic;
+    color: #6c757d;
+    margin-bottom: 1rem;
+}
+
+.job-header-toggle {
+    cursor: pointer;
+    padding-bottom: 0.5rem;
+    /* Add a subtle visual cue that this is clickable */
+    border-bottom: 1px solid rgba(79, 195, 247, 0.3); 
+    transition: background-color 0.2s;
+}
+
+.job-header-toggle:hover {
+    background-color: #fffaf0; /* Slightly lighter background on hover */
+}
+
+/* Visually indicates the collapsible state */
+.toggle-icon {
+    display: inline-block;
+    margin-left: 10px;
+    transition: transform 0.3s ease;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #4fc3f7;
+}
+
+/* Rotates the icon when content is hidden (collapsed) */
+.toggle-icon.rotated {
+    transform: rotate(-90deg);
+}
+
+/* Start job details hidden (jQuery will handle the initial show/hide) */
+.job-details {
+    /* jQuery's slideToggle will manage the display, but this hides initially */
+    display: none; 
+    margin-top: 1rem;
+    padding-left: 1.5rem;
+    border-top: 1px dashed #ffe29a;
+    padding-top: 1rem;
+}
+
+/* Apply existing job-card styles */
+.section-title {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+  color: #ffa751;
+  letter-spacing: 2px;
+}
+
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.job-card {
+  background: #fffbe6;
+  /* Strong visual divider/shadow */
+  border-left: 8px solid #4fc3f7;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  /* Transition for hover effect */
+  transition: transform 0.3s cubic-bezier(.25,.8,.25,1), box-shadow 0.3s;
+}
+
+/* Job Card Hover State */
+.job-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+}
+
+.job-title {
+  font-size: 1.3rem;
+  color: #ffa751;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.job-company {
+  font-weight: bold;
+  color: #4fc3f7;
+}
+
+/* Animated Waves (Creative Effect) */
+.waves {
+  position: relative;
+  width: 100%;
+  height: 80px;
+  margin-bottom: -40px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.wave {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  height: 80px;
+  background-repeat: repeat-x;
+  background-size: 50% 80px;
+  opacity: 0.6;
+  animation: waveMove 8s linear infinite;
+}
+
+#wave1 {
+  background-image: url('https://svgshare.com/i/ucA.svg');
+  bottom: 0;
+  animation-delay: 0s;
+}
+
+#wave2 {
+  background-image: url('https://svgshare.com/i/ucA.svg');
+  bottom: 10px;
+  opacity: 0.4;
+  animation-delay: 2s;
+}
+
+#wave3 {
+  background-image: url('https://svgshare.com/i/ucA.svg');
+  bottom: 20px;
+  opacity: 0.2;
+  animation-delay: 4s;
+}
+
+@keyframes waveMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+
+/* ----------------------------------------------------
+   --- NEW STYLES: Form Validation (contact.html) ---
+   ---------------------------------------------------- */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: relative;
+}
+
+/* Style for invalid input */
+.contact-form input.input-error,
+.contact-form textarea.input-error {
+    border-color: #ff3860; /* Bright red border for error */
+    box-shadow: 0 0 5px rgba(255, 56, 96, 0.5);
+}
+
+/* Error Message Style */
+.form-error-message {
+    color: #ff3860; /* Bright red text */
+    text-align: left;
+    font-size: 0.9em;
+    margin-top: -0.5rem; /* Pull it closer to the input */
+    font-weight: 600;
+    padding: 0 0 0.5rem 0;
+    /* Hidden by default, jQuery will slide it down */
+    display: none; 
+}
+
+/* Success Message Style */
+.form-success-message {
+    color: #27ae60; /* Green text for success */
+    text-align: center;
+    font-size: 1.1em;
+    font-weight: 600;
+    padding: 1rem;
+    background: #e6ffed;
+    border-radius: 8px;
+    border: 1px solid #27ae60;
+    /* Hidden by default, jQuery will show it */
+    display: none; 
+}
+
+/* Apply existing contact form styles */
+.contact-section {
+  text-align: center;
+}
+
+.contact-form {
+  max-width: 500px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-form label {
+  text-align: left;
+  font-weight: 600;
+  color: #2d3e50;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+
+/* --- Footer --- */
+.footer {
+  text-align: center;
+  padding: 15px;
+  background-color: #023047;
+  color: white;
+  margin-top: 20px;
+  /* Rounded top corners to fit with the wave effect */
+  border-radius: 12px 12px 0 0;
+  font-size: 0.9rem;
+}
+
+
+/* --- Polish: Smooth Fade-In Animation --- */
+.main-content, .header, .footer {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1.2s ease forwards;
+}
+
+.header { animation-delay: 0.2s; }
+.main-content { animation-delay: 0.5s; }
+.footer { animation-delay: 1s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* --- Media Queries (Responsive Layout) --- */
+@media (max-width: 768px) {
+  .two-columns {
+    flex-direction: column;
+  }
+  
+  .project-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .project-card img {
+    width: 80%;
+    margin: auto;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-content, .container {
+    padding: 1rem;
+  }
+  .experience-list {
+    gap: 1rem;
+  }
+}
+/* ==========================================================
+   RESPONSIVE DESIGN — MEDIA QUERIES & LAYOUT FLUIDITY
+   ========================================================== */
+
+/* --- Small Desktops & Tablets (max-width: 992px) --- */
+@media (max-width: 992px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .two-columns {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .two-columns section {
+    width: 100%;
+  }
+
+  .project-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .project-card img {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .container, .main-content {
+    max-width: 95%;
+    padding: 1.5rem;
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* --- Mobile Devices (max-width: 600px) --- */
+@media (max-width: 600px) {
+  body {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-link {
+    width: 80%;
+    text-align: center;
+    font-size: 1rem;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+  }
+
+  .profile-pic {
+    width: 150px;
+    height: 150px;
+    border-width: 5px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  .button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .project-card img {
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  footer.footer {
+    font-size: 0.9rem;
+    padding: 1rem;
+  }
+}
+
+/* --- Very Small Devices (max-width: 400px) --- */
+@media (max-width: 400px) {
+  .header h1 {
+    font-size: 1.3rem;
+  }
+
+  .section-title {
+    font-size: 1.2rem;
+  }
+
+  .project-card p,
+  .contact-form label {
+    font-size: 0.9rem;
+  }
+}
